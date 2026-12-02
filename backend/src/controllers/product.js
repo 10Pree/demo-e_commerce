@@ -234,6 +234,21 @@ class controllerProduct {
         }
     }
 
+    static async getProductPublicPopularity(req, res) {
+        try {
+            const data = await modelsProduct.getProductPublicPopularity()
+            return res.status(201).json({
+                message: "Product Popularity Successful!!",
+                data: data
+            })
+        } catch (error) {
+            console.log("Message Error:", error)
+            return res.status(500).json({
+                message: "Server Error",
+            });
+        }
+    }
+
     static async Update(req, res) {
         const conn = await getConnection()
         const filesToDeleteAfterCommit = []   // เก็บ path ไฟล์เก่าที่รอลบ
@@ -268,17 +283,17 @@ class controllerProduct {
                     const { vid, sku, price, stock, attribute_value_ids } = variant
                     let currentVariantId = vid
 
-                        const variantRow = await modelsProductDetails.getProductVariantsStockAndPrice(productId, conn)
-                        // console.log("variantRow:", variantRow)
-                        const sentIds = new Set(parsedVariants.filter(v => v.vid != null).map(v => Number(v.vid)))
-                        const toDelete = [...new Set(variantRow.map(v => v.id))].filter(id => !sentIds.has(id))
-                        // console.log("sentIds:", sentIds, "toDelete:", toDelete)
+                    const variantRow = await modelsProductDetails.getProductVariantsStockAndPrice(productId, conn)
+                    // console.log("variantRow:", variantRow)
+                    const sentIds = new Set(parsedVariants.filter(v => v.vid != null).map(v => Number(v.vid)))
+                    const toDelete = [...new Set(variantRow.map(v => v.id))].filter(id => !sentIds.has(id))
+                    // console.log("sentIds:", sentIds, "toDelete:", toDelete)
 
-                        for(const variantId of toDelete) {
-                            await modelsProductDetails.deleteProductVariantByid(variantId, productId, conn)
-                            // console.log(`Delete Product Variant ID ${variantId} Successful!!`)
-                        }
-                    
+                    for (const variantId of toDelete) {
+                        await modelsProductDetails.deleteProductVariantByid(variantId, productId, conn)
+                        // console.log(`Delete Product Variant ID ${variantId} Successful!!`)
+                    }
+
                     if (vid) {
                         const productVariants = await modelsProductDetails.updateProductVariants({ sku, price, stock }, vid, productId, conn)
 

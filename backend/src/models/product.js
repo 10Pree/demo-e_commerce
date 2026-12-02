@@ -54,7 +54,7 @@ class moduleProduct {
 
     static async readCode(codeId, conn) {
         try {
-            const executor  = conn || getDB();
+            const executor = conn || getDB();
             const [results] = await executor.query(`
                 SELECT p.p_code, p.p_name, p.p_details, p.p_price, p.p_stock, GROUP_CONCAT(DISTINCT ip.image_url) AS image_url, GROUP_CONCAT(DISTINCT c.name) AS categories
                 FROM products p
@@ -70,11 +70,36 @@ class moduleProduct {
     }
 
     static async isCodeExists(codeId, conn) {
-        try{
+        try {
             const executer = conn || getDB()
             const [results] = await executer.query("SELECT id FROM products WHERE p_code = ? AND deleted_at IS NULL", [codeId])
             return results
-        }catch(error){
+        } catch (error) {
+            throw error
+        }
+    }
+
+    static async getProductPublicPopularity() {
+        try {
+            const executer = getDB()
+            const [results] = await executer.query(`
+                SELECT p.p_code, p.p_name, p.p_price, p.p_details,
+                    SUM(oi.qty) AS total_sold,
+                    COUNT(DISTINCT oi.orders_id) AS order_count, 
+                    (SELECT ip.image_url
+                        FROM map_images_products mip
+                        JOIN images_products ip ON ip.id = mip.images_id
+                        WHERE mip.products_id = p.id
+                        ORDER BY ip.id LIMIT 1
+                    ) AS image_url
+                FROM order_items oi
+                JOIN orders o ON o.id = oi.orders_id
+                JOIN products p ON p.id = oi.products_id AND p.deleted_at IS NULL
+                GROUP BY p.id
+                ORDER BY total_sold DESC, order_count DESC, p.id LIMIT 12
+                `)
+                return results
+        } catch (error) {
             throw error
         }
     }
@@ -90,20 +115,20 @@ class moduleProduct {
     }
 
     static async updateStock(productId, stock, conn) {
-        try{
+        try {
             const executer = conn || getDB()
             const [results] = await executer.query('UPDATE products SET p_stock = ? WHERE id = ?', [stock, productId])
             return results
-        }catch(error){
+        } catch (error) {
             throw error
         }
     }
-    static async updatePrice(data, productId, conn){
-        try{
+    static async updatePrice(data, productId, conn) {
+        try {
             const executer = conn || getDB()
             const [results] = await executer.query('UPDATE products SET p_price = ? WHERE id = ?', [data, productId])
             return results
-        }catch(error){
+        } catch (error) {
             throw error
         }
     }
@@ -128,11 +153,11 @@ class moduleProduct {
         }
     }
     static async searchProduct(name, conn) {
-        try{
+        try {
             const executer = conn || getDB()
             const [resultes] = await executer.query(`SELECT * FROM products WHERE p_name LIKE ? AND deleted_at IS NULL `, [`%${name}%`])
             return resultes
-        }catch(error){
+        } catch (error) {
             throw error
         }
     }
