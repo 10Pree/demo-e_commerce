@@ -249,6 +249,28 @@ class controllerProduct {
         }
     }
 
+    static async getProductAllType(req, res) {
+        try {
+            const { categories } = req.body
+            const data = await modelsProduct.getProductAppleAll(categories)
+            if (data.Length < 0 || data === null) {
+                return res.status(401).json({
+                    message: "Product Not Found",
+                    data: data
+                })
+            }
+            res.status(201).json({
+                message: "Get Products APPLE ALL Successful!!",
+                data: data
+            })
+        } catch (error) {
+            console.log("Message Error:", error)
+            res.status(500).json({
+                message: "Server Error"
+            })
+        }
+    }
+
     static async Update(req, res) {
         const conn = await getConnection()
         const filesToDeleteAfterCommit = []   // เก็บ path ไฟล์เก่าที่รอลบ

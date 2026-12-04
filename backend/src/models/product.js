@@ -104,6 +104,24 @@ class moduleProduct {
         }
     }
 
+    static async getProductAppleAll(categories) {
+        try{
+            const executer = getDB()
+            const [results] = await executer.query(`
+                SELECT p.p_code, p.p_name, p.p_price, p.p_details, p.p_stock, ip.image_url
+                FROM products p
+                    JOIN map_images_products mip ON  mip.products_id = p.id
+                    JOIN images_products ip ON mip.images_id = ip.id
+                    JOIN map_categories mc ON p.id = mc.products_id 
+                    JOIN categories c ON mc.categories_id = c.id
+                WHERE c.name = ? AND p.deleted_at IS NULL
+                `, [categories])
+            return results
+        }catch(error){
+            throw error
+        }
+    }
+
     static async update(productId, data, conn) {
         try {
             const executer = conn || await getDB()
