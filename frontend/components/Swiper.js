@@ -1,4 +1,7 @@
 "use client"
+import Image from 'next/image';
+import { useEffect, useState } from 'react';
+import axios from 'axios';
 // Import Swiper React components
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Autoplay } from 'swiper/modules'
@@ -7,6 +10,31 @@ import { Autoplay } from 'swiper/modules'
 import 'swiper/css';
 
 export default function SwiperContainer() {
+    const [showImages, setShowImages] = useState([])
+    const dataImages = [
+        {
+            url: "/images/ChatGPT Image 27 ก.ย. 2568 15_59_55.png"
+        },
+                {
+            url: "/images/ChatGPT Image 27 ก.ย. 2568 15_59_55.png"
+        },
+                {
+            url: "/images/ChatGPT Image 27 ก.ย. 2568 15_59_55.png"
+        }
+    ]
+    
+    useEffect(()=> {
+        const getImages = async() => {
+            try{
+                const res = await axios.get('')
+                setShowImages(res.data.data)
+            }catch(error){
+                console.log(error)
+            }
+        }
+        getImages()
+    }, [])
+
     return (
         <div className='px-2 md:px-0'>
             <Swiper
@@ -23,21 +51,15 @@ export default function SwiperContainer() {
                 centeredSlides={false}
 
             >
-                <SwiperSlide className='!w-full !h-full md:!w-[820px]'>
-                    <div className='h-full bg-[#1E3A8A] flex items-center justify-center rounded-[8px]'>
-                        slide 1
+                {
+                    dataImages.map((i, index)=> (
+                <SwiperSlide key={index} className='!w-full !h-full md:!w-[820px]'>
+                    <div className='h-full w-full flex items-center justify-center'>
+                        <Image className='!w-full !h-full rounded-[8px]' src={i.url} width={100} height={100} alt='Image' />
                     </div>
                 </SwiperSlide>
-                <SwiperSlide className='!w-full !h-full md:!w-[820px]'>
-                    <div className='h-full bg-[#1E3A8A] flex items-center justify-center rounded-[8px]'>
-                        slide 2
-                    </div>
-                </SwiperSlide>
-                <SwiperSlide className='!w-full !h-full md:!w-[820px]'>
-                    <div className='h-full bg-[#1E3A8A] flex items-center justify-center rounded-[8px]'>
-                        slide 3
-                    </div>
-                </SwiperSlide>
+                    ))
+                }
             </Swiper>
         </div>
     )
