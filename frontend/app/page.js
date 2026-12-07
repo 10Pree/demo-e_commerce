@@ -1,70 +1,84 @@
+"use client";
 import SwiperContainer from "@/components/Swiper";
 import Link from "next/link";
 import Image from 'next/image'
 import Header from "@/components/header";
 import Footer from "@/components/footer"
+import { useEffect, useState } from "react";
+import axios from "axios";
 
 export default function Page() {
+const [productsPopularity, setProductsPopularity] = useState([])
 
-
-  const productData = [
-    {
-      id: 1,
-      name: "IPHONE 17 Pro",
-      price: 1999,
-      detaile: "ชิป A19 Pro พร้อม GPU แบบ 6-core ระบายความร้อนด้วยไอระเหย เพื่อความเร็วสุดขั้ว",
-      urlImage: "/images/iphone-card-40-17pro.png"
-    },
-    {
-      id: 2,
-      name: "Galaxy Z Nova Fold",
-      price: 1799,
-      detaile: "หน้าจอพับไร้รอย พร้อม AI Flex Mode ช่วยทำงานและถ่ายภาพได้อย่างเหนือระดับ",
-      urlImage: "/images/iphone-card-40-17pro.png"
-    },
-    {
-      id: 3,
-      name: "Pixel X Fusion",
-      price: 1499,
-      detaile: "กล้อง AI Fusion 108MP ประมวลผลทันทีในชิป Tensor X3 รุ่นใหม่",
-      urlImage: "/images/iphone-card-40-17pro.png"
-    },
-    {
-      id: 4,
-      name: "Xiaomi CyberPhone 12",
-      price: 1299,
-      detaile: "โครงสร้างไทเทเนียม น้ำหนักเบา พร้อมระบบระบายความร้อนรุ่น CyberCore",
-      urlImage: "/images/iphone-card-40-17pro.png"
-    },
-    {
-      id: 5,
-      name: "ASUS ROG Phone 9X",
-      price: 1699,
-      detaile: "ชิป Snapdragon 9 Elite Gen พร้อมระบบ AirBoost แบบคู่สำหรับเกมเมอร์",
-      urlImage: "/images/iphone-card-40-17pro.png"
-    },
-    {
-      id: 6,
-      name: "Nothing Phone 3 Pro",
-      price: 1099,
-      detaile: "ดีไซน์ใสพร้อมไฟ Glyph รุ่นใหม่ โต้ตอบกับการแจ้งเตือนได้แบบเรียลไทม์",
-      urlImage: "/images/iphone-card-40-17pro.png"
-    },
-    {
-      id: 7,
-      name: "Apple Vision Mini",
-      price: 2499,
-      detaile: "แว่น AR น้ำหนักเบา พร้อมจอ micro-OLED คู่ สำหรับประสบการณ์ผสมโลกจริง",
-      urlImage: "/images/iphone-card-40-17pro.png"
-    },
-    {
-      id: 8,
-      name: "Galaxy Buds Quantum",
-      price: 299,
-      detaile: "หูฟังระบบ Quantum Bass พร้อมตัดเสียง AI Adaptive Noise ลดเสียงรอบข้างแบบอัจฉริยะ",
-      urlImage: "/images/iphone-card-40-17pro.png"
+useEffect(()=> {
+  const getproductsPopularity = async() => {
+    try{
+      const res = await axios.get(`${process.env.NEXT_PUBLIC_API_URL}/product/public/popularity`)
+      setProductsPopularity(res.data.data)
+    }catch(error){
+      console.log(error)
     }
-  ];
+  }
+  getproductsPopularity()
+})
+  // const productData = [
+  //   {
+  //     id: 1,
+  //     name: "IPHONE 17 Pro",
+  //     price: 1999,
+  //     detaile: "ชิป A19 Pro พร้อม GPU แบบ 6-core ระบายความร้อนด้วยไอระเหย เพื่อความเร็วสุดขั้ว",
+  //     urlImage: "/images/iphone-card-40-17pro.png"
+  //   },
+  //   {
+  //     id: 2,
+  //     name: "Galaxy Z Nova Fold",
+  //     price: 1799,
+  //     detaile: "หน้าจอพับไร้รอย พร้อม AI Flex Mode ช่วยทำงานและถ่ายภาพได้อย่างเหนือระดับ",
+  //     urlImage: "/images/iphone-card-40-17pro.png"
+  //   },
+  //   {
+  //     id: 3,
+  //     name: "Pixel X Fusion",
+  //     price: 1499,
+  //     detaile: "กล้อง AI Fusion 108MP ประมวลผลทันทีในชิป Tensor X3 รุ่นใหม่",
+  //     urlImage: "/images/iphone-card-40-17pro.png"
+  //   },
+  //   {
+  //     id: 4,
+  //     name: "Xiaomi CyberPhone 12",
+  //     price: 1299,
+  //     detaile: "โครงสร้างไทเทเนียม น้ำหนักเบา พร้อมระบบระบายความร้อนรุ่น CyberCore",
+  //     urlImage: "/images/iphone-card-40-17pro.png"
+  //   },
+  //   {
+  //     id: 5,
+  //     name: "ASUS ROG Phone 9X",
+  //     price: 1699,
+  //     detaile: "ชิป Snapdragon 9 Elite Gen พร้อมระบบ AirBoost แบบคู่สำหรับเกมเมอร์",
+  //     urlImage: "/images/iphone-card-40-17pro.png"
+  //   },
+  //   {
+  //     id: 6,
+  //     name: "Nothing Phone 3 Pro",
+  //     price: 1099,
+  //     detaile: "ดีไซน์ใสพร้อมไฟ Glyph รุ่นใหม่ โต้ตอบกับการแจ้งเตือนได้แบบเรียลไทม์",
+  //     urlImage: "/images/iphone-card-40-17pro.png"
+  //   },
+  //   {
+  //     id: 7,
+  //     name: "Apple Vision Mini",
+  //     price: 2499,
+  //     detaile: "แว่น AR น้ำหนักเบา พร้อมจอ micro-OLED คู่ สำหรับประสบการณ์ผสมโลกจริง",
+  //     urlImage: "/images/iphone-card-40-17pro.png"
+  //   },
+  //   {
+  //     id: 8,
+  //     name: "Galaxy Buds Quantum",
+  //     price: 299,
+  //     detaile: "หูฟังระบบ Quantum Bass พร้อมตัดเสียง AI Adaptive Noise ลดเสียงรอบข้างแบบอัจฉริยะ",
+  //     urlImage: "/images/iphone-card-40-17pro.png"
+  //   }
+  // ];
 
   return (
     <div className=" w-full min-h-screen bg-[#F3F4F6]">
@@ -83,17 +97,17 @@ export default function Page() {
         <div className=" flex justify-center items-center">
           <div className=" grid grid-cols-2 gap-2 md:grid-cols-4 md:gap-12 mx-2 md:mx-0">
             {
-              productData.map((p) => (
-                <div key={p.id} className="w-full h-[300px] md:w-[230px] md:h-[300px] shadow-2xl rounded-xl bg-white cursor-pointer border border-gray-300 group ">
+              productsPopularity.map((p, index) => (
+                <Link key={index} href={`/product/${p.p_code}`} className="w-full h-[300px] md:w-[230px] md:h-[300px] shadow-2xl rounded-xl bg-white cursor-pointer border border-gray-300 group ">
                   <div className=" relative bg-[#F3F4F6] h-36 w-full flex justify-center items-center rounded-t-xl group-hover:bg-gray-200 duration-300 ease-in">
-                    <Image className="object-contain" src={p.urlImage} fill alt="image product" />
+                    <Image className="object-contain" src={`${process.env.NEXT_PUBLIC_API_URL + p.image_url}`} fill alt="image product" />
                   </div>
                   <div className="p-3 flex flex-col gap-1 text-[#111827]">
-                    <span className="font-bold line-clamp-1">{p.name}</span>
-                    <p className=" font-light text-gray-500 w-full h-full line-clamp-2 md:line-clamp-3">{p.detaile}</p>
-                    <div className="font-bold text-2xl text-end text-[#1E3A8A]">{p.price}฿</div>
+                    <span className="font-bold line-clamp-1">{p.p_name}</span>
+                    <p className=" font-light text-gray-500 w-full h-full line-clamp-2 md:line-clamp-3">{p.p_details}</p>
+                    <div className="font-bold text-2xl text-end text-[#1E3A8A]">{p.p_price}฿</div>
                   </div>
-                </div>
+                </Link>
               ))
             }
           </div>
