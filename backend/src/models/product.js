@@ -96,7 +96,7 @@ class moduleProduct {
                 JOIN orders o ON o.id = oi.orders_id
                 JOIN products p ON p.id = oi.products_id AND p.deleted_at IS NULL
                 GROUP BY p.id
-                ORDER BY total_sold DESC, order_count DESC, p.id LIMIT 12
+                ORDER BY total_sold DESC, order_count DESC, p.id LIMIT 8
                 `)
                 return results
         } catch (error) {
