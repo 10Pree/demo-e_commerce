@@ -10,6 +10,18 @@ import axios from "axios";
 export default function Page() {
 const [productsPopularity, setProductsPopularity] = useState([])
 
+const urlBanner = [
+  {
+    url: "/product/all/apple"
+  },
+  {
+    url: "/product/all/sony"
+  },
+  {
+    url: "/product/all/samsung"
+  }
+]
+
 useEffect(()=> {
   const getproductsPopularity = async() => {
     try{
@@ -166,19 +178,19 @@ useEffect(()=> {
         </div>
       </section>
       <section className="h-[1000px] md:h-[500px] flex flex-col justify-center items-center gap-16 md:gap-8 md:flex-row">
-        <div className=" group w-[350px] md:w-[450px] h-[260px]  flex flex-col justify-center items-center bg-[#F3F4F6] shadow-lg border border-gray-300 rounded-[8px] hover:bg-[#1E3A8A] duration-300 ease-in ">
+        <Link href={urlBanner[0].url}  className=" group w-[350px] md:w-[450px] h-[260px]  flex flex-col justify-center items-center bg-[#F3F4F6] shadow-lg border border-gray-300 rounded-[8px] hover:bg-[#1E3A8A] duration-300 ease-in ">
           <Image className="mt-8  group-hover:invert" src={"/images/apple_logo.png"} width={200} height={200} alt="image" />
           <Image className=" mt-10" src={"/images/b2a01456b47f9c24a30087980101be2c.png"} width={350} height={150} alt="image" />
-        </div>
-        <div className=" group w-[350px] md:w-[450px] h-[260px]  flex flex-col justify-center items-center bg-[#F3F4F6] shadow-lg border border-gray-300 rounded-[8px] hover:bg-[#1E3A8A] duration-300 ease-in">
+        </Link>
+        <Link href={urlBanner[1].url}  className=" group w-[350px] md:w-[450px] h-[260px]  flex flex-col justify-center items-center bg-[#F3F4F6] shadow-lg border border-gray-300 rounded-[8px] hover:bg-[#1E3A8A] duration-300 ease-in">
           <Image className="mt-18 group-hover:invert" src={"/images/sony_logo.png"} width={200} height={200} alt="image" />
           <Image className=" mt-18" src={"/images/sony_bg.png"} width={350} height={150} alt="image" />
-        </div>
-        <div className=" group w-[350px] md:w-[450px] h-[260px]  flex flex-col justify-center items-center bg-[#F3F4F6] shadow-lg border border-gray-300 rounded-[8px] hover:bg-[#1E3A8A] duration-300 ease-in">
+        </Link>
+        <Link href={urlBanner[2].url}  className=" group w-[350px] md:w-[450px] h-[260px]  flex flex-col justify-center items-center bg-[#F3F4F6] shadow-lg border border-gray-300 rounded-[8px] hover:bg-[#1E3A8A] duration-300 ease-in">
           <Image className="mt-8 block group-hover:hidden" src={"/images/samsung-removebg.png"} width={200} height={200} alt="image" />
           <Image className="mt-8 hidden group-hover:block" src={"/images/samsung-w-removebg.png"} width={200} height={200} alt="image" />
           <Image className=" mt-4" src={"/images/samsung_bg.png"} width={350} height={150} alt="image" />
-        </div>
+        </Link>
       </section>
       <Footer/>
     </div>
