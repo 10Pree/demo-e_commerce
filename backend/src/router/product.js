@@ -12,7 +12,7 @@ router.get('/product/code/:code', controllerProduct.ReadCode)
 router.get('/products',Authorize("product.read"), controllerProduct.Reads)
 router.get('/product/:id',Authorize("product.read"), controllerProduct.Read)
 router.get('/product/public/popularity', controllerProduct.getProductPublicPopularity)
-router.get('/product/public/all/type', controllerProduct.getProductAllType)
+router.get('/product/public/all/:products', controllerProduct.getProductAllType)
 router.put('/product/:id',Authorize("product.update"), uploadProduct.array('images', 12), controllerProduct.Update)
 router.delete('/product/:id',Authorize("product.delete"), controllerProduct.Delete)
 

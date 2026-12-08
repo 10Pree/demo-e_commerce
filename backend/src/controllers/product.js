@@ -251,8 +251,8 @@ class controllerProduct {
 
     static async getProductAllType(req, res) {
         try {
-            const { categories } = req.body
-            const data = await modelsProduct.getProductAppleAll(categories)
+            const products  = req.params.products
+            const data = await modelsProduct.getProductAppleAll(products)
             if (data.Length < 0 || data === null) {
                 return res.status(401).json({
                     message: "Product Not Found",
