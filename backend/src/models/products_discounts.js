@@ -2,11 +2,20 @@ const { getDB } = require("../config/db")
 
 class modelsProductsDiscounts {
     static async create(data, conn) {
-        try{
+        try {
             const executer = conn || getDB()
             const [results] = await executer.query(`INSERT INTO products_discounts SET ?`, [data])
             return results
-        }catch(error){
+        } catch (error) {
+            throw error
+        }
+    }
+    static async update(discountId, data, conn) {
+        try {
+            const executer = conn || getDB()
+            const [results] = await executer.query(`UPDATE products_discounts SET ? WHERE id = ?`, [data, discountId])
+            return results
+        } catch (error) {
             throw error
         }
     }
