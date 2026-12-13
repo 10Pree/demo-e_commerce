@@ -19,6 +19,24 @@ class modelsProductsDiscounts {
             throw error
         }
     }
+    static async gets(conn) {
+        try {
+            const executer = conn || getDB()
+            const [results] = await executer.query(`SELECT * FROM products_discounts`)
+            return results
+        } catch (error) {
+            throw error
+        }
+    }
+    static async getId(id, conn) {
+        try {
+            const executer = conn || getDB()
+            const [results] = await executer.query(`SELECT * FROM products_discounts WHERE id = ?`, [id])
+            return results
+        } catch (error) {
+            throw error
+        }
+    }
 }
 
 module.exports = modelsProductsDiscounts

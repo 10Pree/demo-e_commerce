@@ -215,7 +215,7 @@ class controllerProduct {
     static async ReadCode(req, res) {
         try {
             const productId = req.params.code
-            console.log()
+            // console.log()
             const product = await modelsProduct.readCode(productId)
             if (product.length === 0) {
                 return res.status(401).json({
