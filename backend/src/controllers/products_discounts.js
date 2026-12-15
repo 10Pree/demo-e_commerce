@@ -83,23 +83,34 @@ class controllerProductsDiscounts {
         }
     }
 
-    // static async deleted(req, res) {
-    //     try {
-    //         const id = req.params.id
-    //         if (!id) {
-    //             return res.status(401).json({
-    //                 message: "ID Not Found"
-    //             })
-    //         }
-    //         // await modelsProductsDiscounts.get
-    //         await modelsProductsDiscounts.deleted()
-    //     } catch (error) {
-    //         console.log("Server Error:", error)
-    //         return res.status(500).json({
-    //             message: "Server Error"
-    //         })
-    //     }
-    // }
+    static async deleted(req, res) {
+        try {
+            const id = req.params.id
+            // console.log(id)
+            if (!id) {
+                return res.status(401).json({
+                    message: "ID Not Found"
+                })
+            }
+            const row = await modelsProductsDiscounts.getId(id)
+            if (row.length < 0) {
+                return res.status(401).json({
+                    message: "Product Discount Not Found"
+                })
+            }
+            await modelsProductsDiscounts.deleted(id)
+
+            return res.status(200).json({
+                message: "Delete Product Discount Successful!!"
+            })
+
+        } catch (error) {
+            console.log("Server Error:", error)
+            return res.status(500).json({
+                message: "Server Error"
+            })
+        }
+    }
 }
 
 module.exports = controllerProductsDiscounts 

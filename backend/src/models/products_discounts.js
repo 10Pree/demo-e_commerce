@@ -37,6 +37,16 @@ class modelsProductsDiscounts {
             throw error
         }
     }
+
+    static async deleted(id, conn) {
+        try {
+            const executer = conn || getDB()
+            const [results] = await executer.query(`DELETE FROM products_discounts WHERE id = ?`, [id])
+            return results
+        } catch (error) {
+            throw error
+        }
+    }
 }
 
 module.exports = modelsProductsDiscounts
