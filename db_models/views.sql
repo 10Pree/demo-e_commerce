@@ -1,4 +1,4 @@
-CREATE OR replace view v_products_discounts AS 
+CREATE OR replace view v_product_sale_price AS 
 select d.products_id, min(greatest(
 	CASE d.discount_type
 		WHEN 'percent' THEN ROUND(p.p_price * (1 - d.discount_value / 100), 2)
