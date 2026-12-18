@@ -23,7 +23,7 @@ class controllerProductsDiscounts {
             const newData = {}
             if (!discountId || !products_id) {
                 return res.status(401).json({
-                    message: "ID Not Found OR Product ID"
+                    message: "ID Not Found OR Product ID Not Found"
                 })
             }
 
@@ -73,6 +73,26 @@ class controllerProductsDiscounts {
             const data = await modelsProductsDiscounts.getId(id)
             return res.status(201).json({
                 message: "Get Disconuts Products ID Successful!!",
+                data: data
+            })
+        } catch (error) {
+            console.log("Server Error:", error)
+            return res.status(500).json({
+                message: "Server Error"
+            })
+        }
+    }
+
+    static async getsalePriceProductsLine(req, res) {
+        try {
+            const data = await modelsProductsDiscounts.getsalePriceProductsLine()
+            if (data.length < 0) {
+                return res.status(401).json({
+                    message: "Sale Price Product Line Not Found"
+                })
+            }
+            return res.status(201).json({
+                message: "Get Sale Price Product Line Successful!!",
                 data: data
             })
         } catch (error) {
