@@ -8,89 +8,51 @@ import { useEffect, useState } from "react";
 import axios from "axios";
 
 export default function Page() {
-const [productsPopularity, setProductsPopularity] = useState([])
+  const [productsPopularity, setProductsPopularity] = useState([])
+  const [salePriceProductsLine, setsalePriceProductsLine] = useState([])
+  const [productsBanners, setProductsBanners] = useState([])
 
-const urlBanner = [
-  {
-    url: "/product/all/apple"
-  },
-  {
-    url: "/product/all/sony"
-  },
-  {
-    url: "/product/all/samsung"
-  }
-]
-
-useEffect(()=> {
-  const getproductsPopularity = async() => {
-    try{
-      const res = await axios.get(`${process.env.NEXT_PUBLIC_API_URL}/product/public/popularity`)
-      setProductsPopularity(res.data.data)
-    }catch(error){
-      console.log(error)
+  const urlBanner = [
+    {
+      url: "/product/all/apple"
+    },
+    {
+      url: "/product/all/sony"
+    },
+    {
+      url: "/product/all/samsung"
     }
-  }
-  getproductsPopularity()
-})
-  // const productData = [
-  //   {
-  //     id: 1,
-  //     name: "IPHONE 17 Pro",
-  //     price: 1999,
-  //     detaile: "ชิป A19 Pro พร้อม GPU แบบ 6-core ระบายความร้อนด้วยไอระเหย เพื่อความเร็วสุดขั้ว",
-  //     urlImage: "/images/iphone-card-40-17pro.png"
-  //   },
-  //   {
-  //     id: 2,
-  //     name: "Galaxy Z Nova Fold",
-  //     price: 1799,
-  //     detaile: "หน้าจอพับไร้รอย พร้อม AI Flex Mode ช่วยทำงานและถ่ายภาพได้อย่างเหนือระดับ",
-  //     urlImage: "/images/iphone-card-40-17pro.png"
-  //   },
-  //   {
-  //     id: 3,
-  //     name: "Pixel X Fusion",
-  //     price: 1499,
-  //     detaile: "กล้อง AI Fusion 108MP ประมวลผลทันทีในชิป Tensor X3 รุ่นใหม่",
-  //     urlImage: "/images/iphone-card-40-17pro.png"
-  //   },
-  //   {
-  //     id: 4,
-  //     name: "Xiaomi CyberPhone 12",
-  //     price: 1299,
-  //     detaile: "โครงสร้างไทเทเนียม น้ำหนักเบา พร้อมระบบระบายความร้อนรุ่น CyberCore",
-  //     urlImage: "/images/iphone-card-40-17pro.png"
-  //   },
-  //   {
-  //     id: 5,
-  //     name: "ASUS ROG Phone 9X",
-  //     price: 1699,
-  //     detaile: "ชิป Snapdragon 9 Elite Gen พร้อมระบบ AirBoost แบบคู่สำหรับเกมเมอร์",
-  //     urlImage: "/images/iphone-card-40-17pro.png"
-  //   },
-  //   {
-  //     id: 6,
-  //     name: "Nothing Phone 3 Pro",
-  //     price: 1099,
-  //     detaile: "ดีไซน์ใสพร้อมไฟ Glyph รุ่นใหม่ โต้ตอบกับการแจ้งเตือนได้แบบเรียลไทม์",
-  //     urlImage: "/images/iphone-card-40-17pro.png"
-  //   },
-  //   {
-  //     id: 7,
-  //     name: "Apple Vision Mini",
-  //     price: 2499,
-  //     detaile: "แว่น AR น้ำหนักเบา พร้อมจอ micro-OLED คู่ สำหรับประสบการณ์ผสมโลกจริง",
-  //     urlImage: "/images/iphone-card-40-17pro.png"
-  //   },
-  //   {
-  //     id: 8,
-  //     name: "Galaxy Buds Quantum",
-  //     price: 299,
-  //     detaile: "หูฟังระบบ Quantum Bass พร้อมตัดเสียง AI Adaptive Noise ลดเสียงรอบข้างแบบอัจฉริยะ",
-  //     urlImage: "/images/iphone-card-40-17pro.png"
-  //   }
-  // ];
+  ]
+
+  useEffect(() => {
+    const getproductsPopularity = async () => {
+      try {
+        const res = await axios.get(`${process.env.NEXT_PUBLIC_API_URL}/product/public/popularity`)
+        setProductsPopularity(res.data.data)
+      } catch (error) {
+        console.log(error)
+      }
+    }
+    const getsalePriceProductsLine = async () => {
+      try {
+        const res = await axios.get(`${process.env.NEXT_PUBLIC_API_URL}/discount/product/sale/price/line`)
+        setsalePriceProductsLine(res.data.data)
+      } catch (error) {
+        console.log(error)
+      }
+    }
+    const getProductsBanners = async () => {
+      try {
+        const res = await axios.get(`${process.env.NEXT_PUBLIC_API_URL}/banner`)
+        setProductsBanners(res.data.data)
+      } catch (error) {
+        console.log(error)
+      }
+    }
+    getProductsBanners()
+    getsalePriceProductsLine()
+    getproductsPopularity()
+  }, [])
 
   return (
     <div className=" w-full min-h-screen bg-[#F3F4F6]">
@@ -101,10 +63,10 @@ useEffect(()=> {
       <section className=" my-8">
         <div className="flex my-8 mx-0 md:mx-32 justify-between">
           <div className="flex">
-                      <h1 className="text-2xl text-[#111827] font-bold">สินค้ายอดนิยม</h1>
-          <Image width="40" height="40" src={"/icons/icons8-trending-96-c111827.png"} alt="icon" />
+            <h1 className="text-2xl text-[#111827] font-bold">สินค้ายอดนิยม</h1>
+            <Image width="40" height="40" src={"/icons/icons8-trending-96-c111827.png"} alt="icon" />
           </div>
-            <Link href={"/product"} className="text-[#1E3A8A] font-bold  hover:text-[#2563EB]">ดูทั้งหมด</Link>
+          <Link href={"/product"} className="text-[#1E3A8A] font-bold  hover:text-[#2563EB]">ดูทั้งหมด</Link>
         </div>
         <div className=" flex justify-center items-center">
           <div className=" grid grid-cols-2 gap-2 md:grid-cols-4 md:gap-12 mx-2 md:mx-0">
@@ -178,21 +140,21 @@ useEffect(()=> {
         </div>
       </section>
       <section className="h-[1000px] md:h-[500px] flex flex-col justify-center items-center gap-16 md:gap-8 md:flex-row">
-        <Link href={urlBanner[0].url}  className=" group w-[350px] md:w-[450px] h-[260px]  flex flex-col justify-center items-center bg-[#F3F4F6] shadow-lg border border-gray-300 rounded-[8px] hover:bg-[#1E3A8A] duration-300 ease-in ">
+        <Link href={urlBanner[0].url} className=" group w-[350px] md:w-[450px] h-[260px]  flex flex-col justify-center items-center bg-[#F3F4F6] shadow-lg border border-gray-300 rounded-[8px] hover:bg-[#1E3A8A] duration-300 ease-in ">
           <Image className="mt-8  group-hover:invert" src={"/images/apple_logo.png"} width={200} height={200} alt="image" />
           <Image className=" mt-10" src={"/images/b2a01456b47f9c24a30087980101be2c.png"} width={350} height={150} alt="image" />
         </Link>
-        <Link href={urlBanner[1].url}  className=" group w-[350px] md:w-[450px] h-[260px]  flex flex-col justify-center items-center bg-[#F3F4F6] shadow-lg border border-gray-300 rounded-[8px] hover:bg-[#1E3A8A] duration-300 ease-in">
+        <Link href={urlBanner[1].url} className=" group w-[350px] md:w-[450px] h-[260px]  flex flex-col justify-center items-center bg-[#F3F4F6] shadow-lg border border-gray-300 rounded-[8px] hover:bg-[#1E3A8A] duration-300 ease-in">
           <Image className="mt-18 group-hover:invert" src={"/images/sony_logo.png"} width={200} height={200} alt="image" />
           <Image className=" mt-18" src={"/images/sony_bg.png"} width={350} height={150} alt="image" />
         </Link>
-        <Link href={urlBanner[2].url}  className=" group w-[350px] md:w-[450px] h-[260px]  flex flex-col justify-center items-center bg-[#F3F4F6] shadow-lg border border-gray-300 rounded-[8px] hover:bg-[#1E3A8A] duration-300 ease-in">
+        <Link href={urlBanner[2].url} className=" group w-[350px] md:w-[450px] h-[260px]  flex flex-col justify-center items-center bg-[#F3F4F6] shadow-lg border border-gray-300 rounded-[8px] hover:bg-[#1E3A8A] duration-300 ease-in">
           <Image className="mt-8 block group-hover:hidden" src={"/images/samsung-removebg.png"} width={200} height={200} alt="image" />
           <Image className="mt-8 hidden group-hover:block" src={"/images/samsung-w-removebg.png"} width={200} height={200} alt="image" />
           <Image className=" mt-4" src={"/images/samsung_bg.png"} width={350} height={150} alt="image" />
         </Link>
       </section>
-      <Footer/>
+      <Footer />
     </div>
   );
 }
