@@ -88,7 +88,23 @@ export default function Page() {
         </div>
       </section>
       <section className="w-full py-6 px-4 bg-[#1E3A8A] my-8 flex justify-start items-center md:justify-center gap-8 overflow-x-auto">
-        <div className="min-w-[243px] h-[265px] bg-[#FACC15] rounded-2xl flex flex-col justify-center items-center gap-2 mr-16">
+        {
+          salePriceProductsLine && salePriceProductsLine.length > 0 && (
+            salePriceProductsLine.map((p) => (
+              <div key={p.id} className="min-w-[230px] h-[300px] md:w-[230px] md:h-[300px] shadow-2xl rounded-xl bg-white cursor-pointer border border-gray-300 group  ">
+                <div className=" relative bg-[#F3F4F6] h-36 w-full flex justify-center items-center rounded-t-xl group-hover:bg-gray-200 transition-colors">
+                  <Image className="object-contain" src={"/images/iphone-card-40-17pro.png"} fill alt="image product" />
+                </div>
+                <div className="p-3 flex flex-col gap-1 text-[#111827]">
+                  <span className="font-bold line-clamp-1">{p.p_name}</span>
+                  <p className=" font-light text-gray-500 w-full h-full line-clamp-2 md:line-clamp-3">{p.p_details}</p>
+                  <div className="font-bold text-2xl text-end text-[#1E3A8A]">{p.sale_price}฿</div>
+                </div>
+              </div>
+            ))
+          )
+        }
+        {/* <div className="min-w-[243px] h-[265px] bg-[#FACC15] rounded-2xl flex flex-col justify-center items-center gap-2 mr-16">
           <div className="relative w-[166px] h-[133px] bg-[#D9D9D9]">
             <Image className="object-contain" src={"/images/a.png"} fill alt="image" />
           </div>
@@ -137,7 +153,7 @@ export default function Page() {
             <p className=" font-light text-gray-500 w-full h-full line-clamp-2 md:line-clamp-3">ชิป A19 Pro พร้อม GPU แบบ 6-core ระบายความร้อนด้วยไอระเหย เพื่อความเร็วสุดขั้ว</p>
             <div className="font-bold text-2xl text-end text-[#1E3A8A]">1999฿</div>
           </div>
-        </div>
+        </div> */}
       </section>
       <section className="h-[1000px] md:h-[500px] flex flex-col justify-center items-center gap-16 md:gap-8 md:flex-row">
         <Link href={urlBanner[0].url} className=" group w-[350px] md:w-[450px] h-[260px]  flex flex-col justify-center items-center bg-[#F3F4F6] shadow-lg border border-gray-300 rounded-[8px] hover:bg-[#1E3A8A] duration-300 ease-in ">
