@@ -58,7 +58,7 @@ class modelsProductsDiscounts {
                                 AND p.p_stock > 0
                 WHERE s.sale_price < p.p_price
                 ORDER BY discount_percent DESC, p.id
-                LIMIT 10`)
+                LIMIT 5`)
             return results
         } catch (error) {
             throw error
